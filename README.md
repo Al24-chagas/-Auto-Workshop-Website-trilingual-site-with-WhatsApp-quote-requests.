@@ -1,8 +1,11 @@
 # Auto-Workshop-Website: trilingual site with WhatsApp quote requests
 
-Case study from a small-business project: a website for an independent car workshop in Ireland. It is based on a real engagement, but **every business name, person, address and phone number in this repository is fictional** (Hartfield Garage, Northbridge, Co. Meath, +353 00 000 0000). The service photos are stock photos.
+Case study from a small-business project: a website for an independent car workshop in Ireland. It is based on a real engagement, but **every business name, person, address and phone number in this repository is fictional** 
+<img width="1193" height="1298" alt="image" src="https://github.com/user-attachments/assets/b72a20de-3bec-4d67-a056-132977f9fc07" />
+<img width="1250" height="1294" alt="image" src="https://github.com/user-attachments/assets/1c89ce6b-d645-4757-8b02-ee5cecb3c996" />
 
-![Home page, dark mode](docs/screenshots/readme-hero.jpg)
+
+
 
 **TL;DR:** An independent mechanic had no website and no inbox to check, but he already ran his business on WhatsApp. I built a fast website in English, Portuguese and Spanish that turns a quote request into a ready-to-send WhatsApp message, with no backend to run. I wrote the requirements and design first, got them approved, then shipped in small steps with the client's feedback after each one. I also prepared everything the owner needs to run the site without me.
 
@@ -18,10 +21,10 @@ So the question was not "how do I build a website?". It was "what is the smalles
 
 ## How I thought about it
 
-1. **Start with a real small business, not a template.** My bigger idea is to sell systems that help small businesses answer faster and lose fewer customers, not just websites. A real workshop is the best test. The website is level one; a workshop-management app (parts, purchases, vehicles, repair jobs) comes after the first step is validated.
+1. **Start with a real small business, not a template.
 2. **Write the spec before the code.** I asked for `requirements.md`, `design.md` and `tasks.md`, reviewed them, answered the open questions (name, hours, address, what claims the workshop may make), and only then allowed implementation. Each phase ends with a validation gate: if the website passes, the next step starts.
 3. **Use the channel the customer already uses.** The owner reads WhatsApp all day. So the quote form does not store anything: it writes the message and opens WhatsApp. Nothing to host, nothing to secure, nothing to forget to check.
-4. **Let the brand lead.** I used a reference screenshot only for mood. The colours, in the end, come from the workshop's own logo (silver and black). I kept the first orange idea as a second option so the owner can compare and choose.
+4. **Let the brand lead.**  The colours, in the end, come from the workshop's own logo (silver and black). I kept the first orange idea as a second option so the owner can compare and choose.
 5. **Plan the exit on day one.** Domain, hosting and repository should be in the owner's name. I wrote a handover guide before there was anything to hand over.
 
 ## What I built
@@ -76,7 +79,6 @@ flowchart TB
 
 | Problem | What I did |
 |---|---|
-| The company npm registry rejected my token (E401) and blocked the install | I did not touch the global setting. I asked what the public registry would cost (nothing) and what risk it had, then used a project-only `.npmrc` that points to the public registry |
 | "Contact form" needs a server and someone to read it | Replaced it with a WhatsApp click-to-chat link. Validation runs synchronously on the click, so the browser does not block the new tab, and a fallback button stays on screen |
 | In the real engagement, the client's phone number and address would have ended up on GitHub | Moved contact details to environment files. `.env` holds placeholders (here, fictional values), `.env.local` holds real values and is ignored by Git. Checked with `git grep` before the first commit. Documentation screenshots come from a mode that shows placeholders |
 | A client animation brief with ready-made snippets | I kept the ideas and changed what would break: a parallax that moved the whole hero, images hidden until a script ran, a third-party CDN library that does not fit a single-page app. Rebuilt each effect so nothing stays hidden if JavaScript fails |
@@ -106,7 +108,7 @@ flowchart TB
 | Planned | Supabase (Auth, Postgres with row-level security, Storage) for the private workshop app |
 | Process | Spec-driven development: requirements, then design, then tasks, then code, with a review gate between phases |
 
-**About AI:** I used an AI coding assistant (Kiro) with a spec-driven workflow. I set the business goals and constraints, answered the open questions, approved the requirements and design before any code was written, made the product decisions (languages, WhatsApp-only requests, no warranty claims, silver palette, what to keep or reject from outside snippets), reviewed every iteration on a laptop and a phone, and ran the publishing steps myself. The assistant wrote most of the code and documents under that direction.
+
 
 ## Results
 
@@ -136,3 +138,8 @@ See the [developer guide](docs/DEVELOPER-GUIDE.md). In short: `cd web`, `npm ins
 ## Credits and licence
 
 Logo: a fictional logo made for this portfolio. Stock photos: Pexels (credits in [`web/src/assets/services/CREDITS.md`](web/src/assets/services/CREDITS.md)). Code licence: to be defined by the author.
+
+
+
+<img width="1243" height="1281" alt="image" src="https://github.com/user-attachments/assets/fe534fc3-56b5-47b9-b24b-d2e35cc0d6f8" />
+
